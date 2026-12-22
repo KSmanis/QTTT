@@ -129,6 +129,10 @@ public class SingleActivityLifecycleTest {
         InstrumentationRegistry.getInstrumentation()
                 .runOnMainSync(() -> {
                     GameViewModel xGame = gameWithMoves(2);
+                    assertTrue(xGame.applyInput(0));
+                    xGame.undoSinglePlayer(Player.X);
+                    assertTrue(xGame.snapshot().entangled());
+
                     xGame.undoSinglePlayer(Player.X);
                     assertEquals(0, xGame.snapshot().currentTurn());
                     assertEquals(Player.X, xGame.snapshot().currentPlayer());
@@ -142,6 +146,9 @@ public class SingleActivityLifecycleTest {
                     oGame.undoSinglePlayer(Player.O);
                     assertEquals(1, oGame.snapshot().currentTurn());
                     assertFalse(oGame.snapshot().hasIncompleteInput());
+
+                    oGame.undoSinglePlayer(Player.O);
+                    assertEquals(1, oGame.snapshot().currentTurn());
 
                     xGame.onCleared();
                     oGame.onCleared();

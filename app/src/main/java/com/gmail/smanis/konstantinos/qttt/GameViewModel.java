@@ -99,17 +99,15 @@ public class GameViewModel extends AndroidViewModel {
     }
 
     void undoSinglePlayer(Player humanPlayer) {
-        cancelAi();
-        if (state.hasIncompleteInput()) {
-            state.undoLastMove();
-        } else {
-            while (state.currentPlayer() == humanPlayer) {
-                state.undoLastMove();
-            }
-            while (state.currentPlayer() != humanPlayer) {
-                state.undoLastMove();
-            }
+        int firstHumanTurn = humanPlayer == Player.X ? 0 : 1;
+        if (state.currentTurn() <= firstHumanTurn && !state.hasIncompleteInput()) {
+            return;
         }
+
+        cancelAi();
+        do {
+            state.undoLastMove();
+        } while (state.currentPlayer() != humanPlayer && state.isUndoAvailable());
         publish();
     }
 
