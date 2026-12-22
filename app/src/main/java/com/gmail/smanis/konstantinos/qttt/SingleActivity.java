@@ -71,12 +71,10 @@ public class SingleActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        if (!gameView.isPaused()) {
-            getMenuInflater().inflate(R.menu.menu_single, menu);
-            State state = game.snapshot();
-            menu.findItem(R.id.action_undo)
-                    .setVisible(state.hasIncompleteInput() || state.currentTurn() >= 2);
-        }
+        getMenuInflater().inflate(R.menu.menu_single, menu);
+        State state = game.snapshot();
+        boolean canUndo = state.hasIncompleteInput() || state.currentTurn() >= 2;
+        menu.findItem(R.id.action_undo).setVisible(!gameView.isPaused() && canUndo);
         return super.onCreateOptionsMenu(menu);
     }
 
@@ -93,7 +91,7 @@ public class SingleActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    void resetBoard() {
+    private void resetBoard() {
         game.reset();
         dismissResult();
         game.playBot(mHumanPlayer, mGameDifficulty);

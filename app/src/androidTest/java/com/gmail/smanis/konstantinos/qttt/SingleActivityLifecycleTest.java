@@ -5,7 +5,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Intent;
+import android.view.Menu;
 import android.view.View;
+import androidx.appcompat.widget.Toolbar;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -32,7 +34,14 @@ public class SingleActivityLifecycleTest {
                 seedBotTurn(activity);
                 game(activity).playBot(Player.X, Difficulty.OPTIMAL);
                 assertEquals(View.VISIBLE, activity.findViewById(R.id.progressBar).getVisibility());
-                activity.resetBoard();
+
+                Toolbar toolbar = activity.findViewById(R.id.toolbar);
+                Menu menu = toolbar.getMenu();
+                menu.clear();
+                activity.onCreateOptionsMenu(menu);
+                assertTrue(menu.findItem(R.id.action_reset).isVisible());
+                assertFalse(menu.findItem(R.id.action_undo).isVisible());
+                assertTrue(menu.performIdentifierAction(R.id.action_reset, 0));
                 assertEquals(
                         View.INVISIBLE, activity.findViewById(R.id.progressBar).getVisibility());
             });
