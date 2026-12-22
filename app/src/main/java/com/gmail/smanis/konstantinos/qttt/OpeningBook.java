@@ -17,7 +17,7 @@ import java.util.concurrent.FutureTask;
 
 final class OpeningBook {
     private static final String TAG = "OpeningBook";
-    private static final String DATABASE_NAME = "opening-book-v1.db";
+    private static final String DATABASE_NAME = "opening-book-v2.db";
     static FutureTask<SQLiteDatabase> databaseTask;
 
     private OpeningBook() {}
@@ -65,6 +65,7 @@ final class OpeningBook {
         File file = context.getDatabasePath(DATABASE_NAME);
         if (!file.exists()) {
             copy(context, file);
+            context.deleteDatabase("opening-book-v1.db");
         }
         return SQLiteDatabase.openDatabase(
                 file.getPath(),

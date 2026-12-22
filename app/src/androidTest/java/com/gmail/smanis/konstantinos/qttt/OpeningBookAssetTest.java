@@ -84,7 +84,7 @@ public class OpeningBookAssetTest {
             assertTrue(integrity.moveToFirst());
             assertEquals("ok", integrity.getString(0));
             assertTrue(count.moveToFirst());
-            assertEquals(2_094_013, count.getInt(0));
+            assertEquals(2_100_061, count.getInt(0));
         }
     }
 

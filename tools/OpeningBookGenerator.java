@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Locale;
 
 public final class OpeningBookGenerator extends State {
-    private static final Path DATABASE = Path.of("app/src/main/assets/opening-book-v1.db");
+    private static final Path DATABASE = Path.of("app/src/main/assets/opening-book-v2.db");
     private final PrintStream output;
 
     private OpeningBookGenerator(PrintStream output) {
@@ -59,7 +59,7 @@ public final class OpeningBookGenerator extends State {
                 generator.generate(turn);
 
                 output.println("COMMIT;");
-                output.println("PRAGMA user_version=1;");
+                output.println("PRAGMA user_version=2;");
                 output.println("VACUUM;");
                 if (output.checkError()) {
                     throw new IOException("Failed to write SQLite input");
@@ -93,134 +93,21 @@ public final class OpeningBookGenerator extends State {
     }
 
     private void generate(int turn) {
-        switch (turn) {
-            case 0:
-                printMoves();
-                break;
-            case 1:
-                for (Move m1 : availableMoves(false)) {
-                    applyMove(m1);
-                    printMoves();
-                    undoLastMove();
-                }
-                break;
-            case 2:
-                for (Move m1 : availableMoves(false)) {
-                    applyMove(m1);
-                    for (Move m2 : availableMoves(false)) {
-                        applyMove(m2);
-                        printMoves();
-                        if (entangled()) {
-                            for (Move m2e : availableMoves(false)) {
-                                applyMove(m2e);
-                                printMoves();
-                                undoLastMove();
-                            }
-                        }
-                        undoLastMove();
-                    }
-                    undoLastMove();
-                }
-                break;
-            case 3:
-                for (Move m1 : availableMoves(false)) {
-                    applyMove(m1);
-                    for (Move m2 : availableMoves(false)) {
-                        applyMove(m2);
-                        if (entangled()) {
-                            for (Move m2e : availableMoves(false)) {
-                                applyMove(m2e);
-                                for (Move m3 : availableMoves(false)) {
-                                    applyMove(m3);
-                                    printMoves();
-                                    undoLastMove();
-                                }
-                                undoLastMove();
-                            }
-                        } else {
-                            for (Move m3 : availableMoves(false)) {
-                                applyMove(m3);
-                                printMoves();
-                                if (entangled()) {
-                                    for (Move m3e : availableMoves(false)) {
-                                        applyMove(m3e);
-                                        printMoves();
-                                        undoLastMove();
-                                    }
-                                }
-                                undoLastMove();
-                            }
-                        }
-                        undoLastMove();
-                    }
-                    undoLastMove();
-                }
-                break;
-            case 4:
-                for (Move m1 : availableMoves(false)) {
-                    applyMove(m1);
-                    for (Move m2 : availableMoves(false)) {
-                        applyMove(m2);
-                        if (entangled()) {
-                            for (Move m2e : availableMoves(false)) {
-                                applyMove(m2e);
-                                for (Move m3 : availableMoves(false)) {
-                                    applyMove(m3);
-                                    for (Move m4 : availableMoves(false)) {
-                                        applyMove(m4);
-                                        printMoves();
-                                        if (entangled()) {
-                                            for (Move m4e : availableMoves(false)) {
-                                                applyMove(m4e);
-                                                printMoves();
-                                                undoLastMove();
-                                            }
-                                        }
-                                        undoLastMove();
-                                    }
-                                    undoLastMove();
-                                }
-                                undoLastMove();
-                            }
-                        } else {
-                            for (Move m3 : availableMoves(false)) {
-                                applyMove(m3);
-                                if (entangled()) {
-                                    for (Move m3e : availableMoves(false)) {
-                                        applyMove(m3e);
-                                        for (Move m4 : availableMoves(false)) {
-                                            applyMove(m4);
-                                            printMoves();
-                                            undoLastMove();
-                                        }
-                                        undoLastMove();
-                                    }
-                                } else {
-                                    for (Move m4 : availableMoves(false)) {
-                                        applyMove(m4);
-                                        printMoves();
-                                        if (entangled()) {
-                                            for (Move m4e : availableMoves(false)) {
-                                                applyMove(m4e);
-                                                printMoves();
-                                                undoLastMove();
-                                            }
-                                        }
-                                        undoLastMove();
-                                    }
-                                }
-                                undoLastMove();
-                            }
-                        }
-                        undoLastMove();
-                    }
-                    undoLastMove();
-                }
-                break;
+        if (currentTurn() == turn) {
+            writeEntry();
+            if (!entangled()) {
+                return;
+            }
+        }
+
+        for (Move move : availableMoves(false)) {
+            applyMove(move);
+            generate(turn);
+            undoLastMove();
         }
     }
 
-    private void printMoves() {
+    private void writeEntry() {
         List<Move> moves = minimaxMoves();
         Utility utility = moves.get(0).utility();
         StringBuilder encodedMoves = new StringBuilder(moves.size() * 2);
