@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.2](https://github.com/KSmanis/QTTT/compare/v1.1.1...v1.1.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* allow resetting the board while the AI is thinking ([f6b7f59](https://github.com/KSmanis/QTTT/commit/f6b7f592447315074ea198914b903c502ecacbfa))
+* **deps:** update plugin com.android.application to v9.5.1 ([#34](https://github.com/KSmanis/QTTT/issues/34)) ([5ee57bd](https://github.com/KSmanis/QTTT/commit/5ee57bd1b16817ee697f31424768e37ae32cdf4c))
+* **deps:** update plugin com.android.application to v9.5.2 ([beb1a9e](https://github.com/KSmanis/QTTT/commit/beb1a9ee76e43bfdd56b9fd856b4d453b4078734))
+* **deps:** update plugin com.android.application to v9.5.3 ([#37](https://github.com/KSmanis/QTTT/issues/37)) ([17add28](https://github.com/KSmanis/QTTT/commit/17add28b98d0140a1422a3d3708a7aaa3793c63a))
+* include consecutive collapses in the opening book ([f142460](https://github.com/KSmanis/QTTT/commit/f1424601337a5f2ea7d9b955ed8ad5c4bbf64e12))
+* make `Game Options` screen scrollable ([0fc01bb](https://github.com/KSmanis/QTTT/commit/0fc01bbcdfb30b9d2b6a8f30233e0bf7a39ac7af))
+* undo collapse moves separately from regular moves ([c36fdc1](https://github.com/KSmanis/QTTT/commit/c36fdc1cb329f28265827625b1a99aac9d876d44))
+
 ## [1.1.1](https://github.com/KSmanis/QTTT/compare/v1.1.0...v1.1.1) (2026-09-24)
 
 
